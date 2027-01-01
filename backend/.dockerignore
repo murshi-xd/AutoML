@@ -1,0 +1,6 @@
+.env
+__pycache__
+.zen
+flask_session
+tests
+uploads

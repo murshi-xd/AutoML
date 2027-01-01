@@ -9,17 +9,15 @@ import { PulseLoader } from 'react-spinners';
 const { Option } = Select;
 const { TabPane } = Tabs;
 
-const Visuals = ({ sidebarOpen }) => {
+const Visuals = () => {
     const { user } = useAuth();
     const [datasets, setDatasets] = useState([]);
     const [selectedDataset, setSelectedDataset] = useState(null);
-    const [edaData, setEdaData] = useState(null);
     const [columns, setColumns] = useState([]);
     const [selectedColumn, setSelectedColumn] = useState('');
     const [selectedColumn2, setSelectedColumn2] = useState('');
     const [plotType, setPlotType] = useState('histogram');
     const [plotData, setPlotData] = useState(null);
-    const [datasetName, setDatasetName] = useState('');
     const [savedPlots, setSavedPlots] = useState([]);
     const [savedDatasetFilter, setSavedDatasetFilter] = useState('');
     const [loadingPlot, setLoadingPlot] = useState(false);
@@ -29,9 +27,9 @@ const Visuals = ({ sidebarOpen }) => {
     useEffect(() => {
         const loadData = async () => {
             if (user?._id) {
-                const data = await fetchDatasets(user._id);
+                const data = await fetchDatasets();
                 setDatasets(Array.isArray(data) ? data : []);
-                const saved = await getSavedPlots(user._id);
+                const saved = await getSavedPlots();
                 setSavedPlots(saved);
             }
         };
@@ -43,9 +41,7 @@ const Visuals = ({ sidebarOpen }) => {
         const eda = await fetchEdaData(datasetId);
         if (eda && eda.eda?.dtypes) {
             const cols = Object.keys(eda.eda.dtypes);
-            setEdaData(eda);
             setColumns(cols);
-            setDatasetName(eda.custom_name || 'dataset');
             setSelectedColumn('');
             setSelectedColumn2('');
             setPlotData(null);
@@ -83,7 +79,6 @@ const Visuals = ({ sidebarOpen }) => {
     const handleSavePlot = async () => {
         if (!plotData || !user?._id) return;
         const result = await savePlot({
-            user_id: user._id,
             dataset_id: selectedDataset,
             plot_type: plotType,
             column: selectedColumn || selectedColumn2,
@@ -91,7 +86,7 @@ const Visuals = ({ sidebarOpen }) => {
         });
         if (result.success) {
             notification.success({ message: 'Plot saved!' });
-            const saved = await getSavedPlots(user._id);
+            const saved = await getSavedPlots();
             setSavedPlots(saved);
         } else {
             notification.error({ message: 'Failed to save plot.' });
@@ -102,19 +97,12 @@ const Visuals = ({ sidebarOpen }) => {
         if (!window.confirm('Delete this plot?')) return;
         const result = await deletePlot(plotId);
         if (result?.message) {
-            const saved = await getSavedPlots(user._id);
+            const saved = await getSavedPlots();
             setSavedPlots(saved);
             notification.success({ message: 'Plot deleted.' });
         } else {
             notification.error({ message: 'Failed to delete plot.' });
         }
-    };
-
-    const handleDownloadPlot = (plot, index) => {
-        const a = document.createElement('a');
-        a.download = `${plot.title || 'plot'}_${index + 1}.json`;
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(plot.plot_json)], { type: 'application/json' }));
-        a.click();
     };
 
     // New: Download as image handler

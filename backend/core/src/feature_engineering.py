@@ -196,27 +196,3 @@ class FeatureEngineer:
         """
         logging.info("Applying feature engineering strategy.")
         return self._strategy.apply_transformation(df)
-
-
-# Example usage
-if __name__ == "__main__":
-    # Example dataframe
-    # df = pd.read_csv('../extracted-data/your_data_file.csv')
-
-    # Log Transformation Example
-    # log_transformer = FeatureEngineer(LogTransformation(features=['SalePrice', 'Gr Liv Area']))
-    # df_log_transformed = log_transformer.apply_feature_engineering(df)
-
-    # Standard Scaling Example
-    # standard_scaler = FeatureEngineer(StandardScaling(features=['SalePrice', 'Gr Liv Area']))
-    # df_standard_scaled = standard_scaler.apply_feature_engineering(df)
-
-    # Min-Max Scaling Example
-    # minmax_scaler = FeatureEngineer(MinMaxScaling(features=['SalePrice', 'Gr Liv Area'], feature_range=(0, 1)))
-    # df_minmax_scaled = minmax_scaler.apply_feature_engineering(df)
-
-    # One-Hot Encoding Example
-    # onehot_encoder = FeatureEngineer(OneHotEncoding(features=['Neighborhood']))
-    # df_onehot_encoded = onehot_encoder.apply_feature_engineering(df)
-
-    pass

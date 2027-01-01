@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify
 from controllers.upload_controller import save_file, generate_eda, store_metadata, store_dataset
 from core.src.ingest_data import DataIngestorFactory
-import os
+from utils.auth import current_user_id
 
 upload_bp = Blueprint("upload", __name__)
 
@@ -13,8 +13,7 @@ def upload_file():
         if not file:
             return jsonify({"error": "No file provided"}), 400
         
-        # Get or generate user ID
-        user_id = request.form.get('user_id', 'default_user')
+        user_id = current_user_id()
         
         # Get the custom file name (optional)
         custom_name = request.form.get('custom_name', None)

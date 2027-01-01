@@ -1,46 +1,31 @@
-# Base CLI
-click==8.1.3
-
-# Visualization & EDA
-matplotlib==3.7.5
-seaborn==0.13.2
-statsmodels==0.14.1
-plotly
-
 # Data processing
 numpy==1.24.4
 pandas==2.0.3
-scikit_learn==1.3.2
+scikit-learn==1.3.2
 openpyxl
 
-# MLflow tracking
-mlflow==2.19.0
-mlflow-skinny==2.19.0
+# Plots
+plotly
+matplotlib==3.7.5
+seaborn==0.13.2
 
-# ZenML stack
-zenml
-zenml[server]
+# Pipelines and experiment tracking
+mlflow==2.19.0
+zenml[server]==0.82.1
 
 # Web backend
 Flask==2.3.2
 Flask-Cors==4.0.0
-authlib
-flask_login
-flask_session
-
-# Utilities (if not already installed)
+Flask-Session
+Authlib
+Werkzeug==3.0.1
 python-dotenv==1.0.1
+requests
 
-
-# for mongodb
+# MongoDB
 pymongo==4.5.0
 dnspython==2.3.0
 
-# test 
-pytest
-werkzeug==3.0.1
-
-
+# Tests
 mongomock
-
-flask-cors
+pytest

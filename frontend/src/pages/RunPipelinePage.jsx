@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { fetchDatasets, fetchEdaData } from '../useStore/useDatasetController';
-import { runPipeline, fetchAllRunsByUser, fetchRunById } from '../useStore/usePipelineController';
+import { runPipeline, fetchAllRuns, fetchRunById } from '../useStore/usePipelineController';
 import { useNavigate } from 'react-router-dom';
 import { Button, Select, Spin, notification } from 'antd';
-import { useAuth } from '../context/AuthContext';
 
 
 const { Option } = Select;
@@ -18,10 +17,9 @@ const RunPipelinePage = () => {
     const [completedRun, setCompletedRun] = useState(null);
     const [previousRun, setPreviousRun] = useState(null);
     const navigate = useNavigate();
-    const { user } = useAuth();
 
     const strategies = {
-        missing: ['mean', 'median', 'most_frequent'],
+        missing: ['mean', 'median', 'mode'],
         scaling: ['standard_scaling', 'minmax_scaling'],
         outlierStrategy: ['zscore', 'iqr'],
         outlierMethod: ['remove', 'cap']
@@ -29,7 +27,7 @@ const RunPipelinePage = () => {
 
     useEffect(() => {
         fetchDatasets().then(setDatasets);
-        fetchAllRunsByUser(user?.id).then(data => {
+        fetchAllRuns().then(data => {
             if (data.length > 0) {
                 const latest = data.sort((a, b) => new Date(b.end_time) - new Date(a.end_time))[0];
                 setPreviousRun(latest);
@@ -56,7 +54,6 @@ const RunPipelinePage = () => {
     const handleRun = async () => {
         if (!selectedDataset) return;
         const payload = {
-            user_id: user.id,
             dataset_id: selectedDataset,
             params
         };

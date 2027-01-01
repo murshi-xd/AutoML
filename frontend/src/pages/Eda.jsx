@@ -22,7 +22,7 @@ const EDA = () => {
     useEffect(() => {
         const loadDatasets = async () => {
             if (user?._id) {
-                const data = await fetchDatasets(user._id);
+                const data = await fetchDatasets();
                 setDatasets(data);
             }
         };

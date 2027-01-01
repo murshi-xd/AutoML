@@ -15,7 +15,7 @@ const Upload = () => {
     useEffect(() => {
         const loadDatasets = async () => {
             if (user?._id) {
-                const data = await fetchDatasets(user._id);
+                const data = await fetchDatasets();
                 setDatasets(data);
             }
         };
@@ -30,11 +30,11 @@ const Upload = () => {
         event.preventDefault();
         if (!file) return alert("Please select a file to upload.");
 
-        const response = await uploadFile(file, customName, user?._id);
+        const response = await uploadFile(file, customName);
         if (response && response.file_id) {
             setFile(null);
             setCustomName("");
-            const updatedDatasets = await fetchDatasets(user?._id);
+            const updatedDatasets = await fetchDatasets();
             setDatasets(updatedDatasets);
 
             const newDataset = updatedDatasets.find(dataset => dataset.file_id === response.file_id);
@@ -59,7 +59,7 @@ const Upload = () => {
         if (confirmed) {
             const success = await deleteDataset(datasetId);
             if (success) {
-                const updatedDatasets = await fetchDatasets(user?._id);
+                const updatedDatasets = await fetchDatasets();
                 setDatasets(updatedDatasets);
                 setSelectedDataset(null);
             }

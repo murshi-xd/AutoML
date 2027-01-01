@@ -10,9 +10,6 @@ load_dotenv(env_file)
 MONGO_URI = os.getenv("MONGO_URI")
 DATABASE_NAME = os.getenv("DATABASE_NAME")
 
-print(f"📝 Loaded MONGO_URI from .env: {MONGO_URI}")
-print(f"📝 Loaded DATABASE_NAME from .env: {DATABASE_NAME}")
-
 class Database:
     _client = None
     _db = None

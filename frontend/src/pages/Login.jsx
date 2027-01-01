@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_URL } from '../lib/axios';
 
 const Login = () => {
     const navigate = useNavigate();
@@ -10,10 +11,10 @@ const Login = () => {
         if (user) {
             navigate('/'); // Redirect to dashboard after login
         }
-    }, [user]);
+    }, [user, navigate]);
 
     const handleGoogleLogin = () => {
-        window.location.href = 'http://localhost:5004/login/google';
+        window.location.href = `${API_URL}/login/google`;
     };
 
     return (

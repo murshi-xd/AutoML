@@ -1,21 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { fetchExperiments, fetchAllRunsByUser } from '../useStore/usePipelineController';
+import { fetchExperiments, fetchAllRuns } from '../useStore/usePipelineController';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 
 
 const ExperimentRunsComponent = () => {
     const [activeTab, setActiveTab] = useState('experiments');
     const [experiments, setExperiments] = useState([]);
     const [runs, setRuns] = useState([]);
-   const { user } = useAuth();
     const navigate = useNavigate();
 
     useEffect(() => {
         if (activeTab === 'experiments') {
-            fetchExperiments(user?.id).then(setExperiments);
+            fetchExperiments().then(setExperiments);
         } else {
-            fetchAllRunsByUser(user?.id).then(setRuns);
+            fetchAllRuns().then(setRuns);
         }
     }, [activeTab]);
 
