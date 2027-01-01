@@ -4,9 +4,9 @@ import { toast } from 'react-toastify';
 
 
 
-export const fetchExperiments = async (userId) => {
+export const fetchExperiments = async () => {
     try {
-        const res = await api.get(`list_experiments/${userId}`);
+        const res = await api.get('list_experiments');
         return res.data;
     } catch (err) {
         toast.error('Failed to load experiments');
@@ -38,9 +38,9 @@ export const fetchRunInfo = async (runId) => {
 
 };
 
-export const fetchAllRunsByUser = async (userId) => {
+export const fetchAllRuns = async () => {
     try {
-        const res = await api.get(`list_all_runs_by_user/${userId}`);
+        const res = await api.get('list_all_runs');
         return res.data;
     } catch (err) {
         toast.error('Failed to load all runs');
@@ -51,7 +51,7 @@ export const fetchAllRunsByUser = async (userId) => {
 
 export const runPipeline = async (data) => {
     try {
-        const res = await api.post('run_pipeline', data);
+        const res = await api.post('run_pipeline', data, { timeout: 0 }); // training can take minutes
         return res.data;
     } catch (err) {
         console.error('Pipeline run failed:', err);

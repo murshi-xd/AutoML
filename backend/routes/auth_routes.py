@@ -1,6 +1,6 @@
 from flask import Blueprint, redirect, request, session, jsonify
 from utils.oauth_client import init_oauth
-from controllers.auth_controller import login_success_handler, store_user_in_db
+from controllers.auth_controller import login_success_handler
 import os
 
 
@@ -33,7 +33,6 @@ def logout():
 
 @auth_bp.route('/user')
 def get_user():
-    print("DEBUG SESSION:", dict(session))  # 👈 Add this line
     if 'user' in session:
         return jsonify(session['user'])
     return jsonify({"error": "Not logged in"}), 401

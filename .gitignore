@@ -20,21 +20,22 @@ automl/
 # Environment/config files
 .env
 *.env
+.env.*
+!.env.example
 
 # ZenML local metadata
 .zen/
 
 # MLflow logs and models
-backend/core/mlruns/
+mlruns/
 
 # Uploaded files
-backend/uploads/
+uploads/
 
 # Extracted/Raw data
 backend/core/data/
-backend/core/extracted_data/
-backend/extracted_data/
-backend/flask_session
+extracted_data/
+flask_session/
 
 # Logs / Temp files
 *.log

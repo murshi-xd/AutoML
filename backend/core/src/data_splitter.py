@@ -101,15 +101,3 @@ class DataSplitter:
         """
         logging.info("Splitting data using the selected strategy.")
         return self._strategy.split_data(df, target_column)
-
-
-# Example usage
-if __name__ == "__main__":
-    # Example dataframe (replace with actual data loading)
-    # df = pd.read_csv('your_data.csv')
-
-    # Initialize data splitter with a specific strategy
-    # data_splitter = DataSplitter(SimpleTrainTestSplitStrategy(test_size=0.2, random_state=42))
-    # X_train, X_test, y_train, y_test = data_splitter.split(df, target_column='SalePrice')
-
-    pass

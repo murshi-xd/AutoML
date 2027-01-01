@@ -1,6 +1,5 @@
 import os
 import uuid
-import pandas as pd
 from datetime import datetime
 from utils.db import Database
 from werkzeug.utils import secure_filename
@@ -26,7 +25,7 @@ def save_file(file, user_id, custom_name=None):
             filename = secure_filename(custom_name) + file_extension
 
         if not is_allowed_file(filename):
-            raise ValueError("Only ZIP and CSV files are allowed")
+            raise ValueError("Only ZIP, CSV and Excel files are allowed")
 
         user_dir = os.path.join(UPLOAD_FOLDER, user_id)
         os.makedirs(user_dir, exist_ok=True)
@@ -87,7 +86,7 @@ def store_dataset(file_id, user_id, eda, df, custom_name=None):
         processed_dir = os.path.join(UPLOAD_FOLDER, user_id, "datasets")
         os.makedirs(processed_dir, exist_ok=True)
 
-        processed_file_path = os.path.join(processed_dir, f"{dataset_id}_{custom_name or eda['filename']}.csv")
+        processed_file_path = os.path.join(processed_dir, f"{dataset_id}.csv")
         df.to_csv(processed_file_path, index=False)
         print(f"✅ Processed data saved at: {processed_file_path}")
 

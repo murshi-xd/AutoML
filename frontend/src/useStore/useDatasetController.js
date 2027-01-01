@@ -2,11 +2,9 @@ import api from '../lib/axios';
 import { toast } from 'react-toastify';
 
 // ✅ Fetch datasets filtered by user_id
-export const fetchDatasets = async (userId) => {
+export const fetchDatasets = async () => {
     try {
-        const response = await api.get('datasets', {
-            params: { user_id: userId }
-        });
+        const response = await api.get('datasets');
         toast.success('Datasets loaded successfully.');
         return response.data.datasets || [];
     } catch (error) {

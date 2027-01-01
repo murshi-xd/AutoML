@@ -1,12 +1,10 @@
 # routes/eda_routes.py
 
 from flask import Blueprint
-from flask_cors import CORS
 from controllers.eda_controller import EDAController
 
-eda_controller = EDAController()
 eda_bp = Blueprint("eda_bp", __name__)
-CORS(eda_bp, supports_credentials=True)
+eda_controller = EDAController()
 
 # Register EDA-related endpoints
 eda_bp.add_url_rule("/eda_visual", view_func=eda_controller.generate_plot, methods=["POST"])
@@ -19,7 +17,7 @@ eda_bp.add_url_rule(
 )
 
 eda_bp.add_url_rule(
-    "/get_plots/<user_id>", 
+    "/get_plots", 
     view_func=eda_controller.get_plots, 
     methods=["GET"]
 )

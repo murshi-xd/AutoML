@@ -1,4 +1,5 @@
 import os
+import tempfile
 import zipfile
 import pandas as pd
 from abc import ABC, abstractmethod
@@ -34,27 +35,26 @@ class ZipDataIngestor(DataIngestor):
         if not file_path.endswith(".zip"):
             raise ValueError("The provided file is not a .zip file.")
 
-        extracted_dir = "backend/extracted_data"
-        os.makedirs(extracted_dir, exist_ok=True)
-        with zipfile.ZipFile(file_path, "r") as zip_ref:
-            zip_ref.extractall(extracted_dir)
-
-        # Filter out CSV and Excel files
-        extracted_files = os.listdir(extracted_dir)
-        valid_files = [f for f in extracted_files if f.endswith((".csv", ".xlsx", ".xls"))]
-
-        if len(valid_files) == 0:
-            raise FileNotFoundError("No valid CSV or Excel files found in the zip archive.")
-
         dfs = []
-        for file in valid_files:
-            full_path = os.path.join(extracted_dir, file)
-            ext = os.path.splitext(file)[1].lower()
+        # A temporary folder per upload, so files from different uploads never mix
+        with tempfile.TemporaryDirectory() as extracted_dir:
+            with zipfile.ZipFile(file_path, "r") as zip_ref:
+                zip_ref.extractall(extracted_dir)
 
-            ingestor = DataIngestorFactory.get_data_ingestor(ext)
-            df = ingestor.ingest(full_path)
-            df["__source_file__"] = file  # Track which file each row came from (optional)
-            dfs.append(df)
+            for folder, _, files in os.walk(extracted_dir):
+                if "__MACOSX" in folder:
+                    continue
+                for file in sorted(files):
+                    ext = os.path.splitext(file)[1].lower()
+                    if ext not in (".csv", ".xlsx", ".xls"):
+                        continue
+                    ingestor = DataIngestorFactory.get_data_ingestor(ext)
+                    df = ingestor.ingest(os.path.join(folder, file))
+                    df["__source_file__"] = file  # Track which file each row came from
+                    dfs.append(df)
+
+        if not dfs:
+            raise ValueError("No CSV or Excel files found in the zip archive.")
 
         # Merge all DataFrames into one
         combined_df = pd.concat(dfs, ignore_index=True)
@@ -75,15 +75,3 @@ class DataIngestorFactory:
         else:
             raise ValueError(f"No ingestor available for file extension: {file_extension}")
 
-
-# Example usage:
-if __name__ == "__main__":
-# ✅ Example usage (Uncomment to test directly)
-# if __name__ == "__main__":
-#     file_path = "example.zip"  # Can also be .csv or .xlsx
-#     ext = os.path.splitext(file_path)[1]
-#     ingestor = DataIngestorFactory.get_data_ingestor(ext)
-#     df = ingestor.ingest(file_path)
-#     print(df.head())
-
-    pass

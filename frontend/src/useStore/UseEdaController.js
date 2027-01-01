@@ -4,11 +4,9 @@ import api from '../lib/axios';
 import { toast } from 'react-toastify';
 
 // ✅ Fetch available datasets
-export const fetchDatasets = async (userId) => {
+export const fetchDatasets = async () => {
     try {
-        const response = await api.get('datasets', {
-            params: { user_id: userId }
-        });
+        const response = await api.get('datasets');
         return response.data.datasets || [];
     } catch (error) {
         console.error('Failed to load datasets:', error);
@@ -53,10 +51,9 @@ export const generateEdaVisual = async (datasetId, plotType, column = "", column
 };
 
 // ✅ Save a generated plot
-export const savePlot = async ({ user_id, dataset_id, plot_type, column, plot_data }) => {
+export const savePlot = async ({ dataset_id, plot_type, column, plot_data }) => {
     try {
         const response = await api.post(`save_plot`, {
-            user_id,
             dataset_id,
             plot_type,
             columns: [column],
@@ -73,9 +70,9 @@ export const savePlot = async ({ user_id, dataset_id, plot_type, column, plot_da
 };
 
 // ✅ Fetch all saved plots for a user
-export const getSavedPlots = async (userId) => {
+export const getSavedPlots = async () => {
     try {
-        const response = await api.get(`get_plots/${userId}`);
+        const response = await api.get('get_plots');
         if (Array.isArray(response.data)) return response.data;
         if (Array.isArray(response.data.plots)) return response.data.plots;
         return [];
